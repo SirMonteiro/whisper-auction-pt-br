@@ -151,31 +151,32 @@ I developed and refactored this codebase using `antigravity-cli` with Google's G
 
 ### Requirements
 
-- Python 3.10+
-- PyTorch (uses CUDA when available and falls back to CPU automatically)
+- [uv](https://docs.astral.sh/uv/)
+- Python 3.10+ (`uv` can provision this automatically)
+- CUDA-capable GPU optional (PyTorch falls back to CPU automatically)
 
 ### Installation
 
 ```bash
 git clone https://github.com/SirMonteiro/auction-ASR-pt-br.git
 cd auction-ASR-pt-br
-python -m venv .venv
-source .venv/bin/activate
-pip install -e .
+uv sync
 ```
+
+`uv sync` creates `.venv`, resolves the dependencies in `pyproject.toml`, and installs the project in editable mode.
 
 ### Run the local push-to-talk server
 
 Default (`openai/whisper-small`):
 
 ```bash
-python server.py --host 127.0.0.1 --port 5000 --language pt
+uv run python server.py --host 127.0.0.1 --port 5000 --language pt
 ```
 
 With a Brazilian Portuguese fine-tuned Whisper checkpoint from Hugging Face:
 
 ```bash
-python server.py --model brunoqgalvao/whisper-small-pt-br --language pt --port 5000
+uv run python server.py --model brunoqgalvao/whisper-small-pt-br --language pt --port 5000
 ```
 
 Open `http://127.0.0.1:5000` in a browser, grant microphone permission, hold `SPACE` to speak a bid, and release to view the raw Whisper transcript, float value, formatted currency, and game flags.
@@ -209,7 +210,7 @@ Example response:
 ### Run the test suite
 
 ```bash
-pytest -v
+uv run pytest -v
 ```
 
 All 67 unit tests run without a GPU or downloaded Whisper weights.
